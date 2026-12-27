@@ -1,0 +1,80 @@
+TANDAN
+
+INSTALAR
+Abra "Instalar Tandan.exe". Ele poe o atalho "Tandan" na area de trabalho.
+Se o Windows avisar que nao conhece o programa: Mais informacoes > Executar
+assim mesmo (o aviso aparece porque o Tandan nao tem assinatura paga).
+Se ja houver musicas neste PC, ele pergunta qual pasta era usada AQUI.
+Instalar de novo por cima nunca apaga musicas, cores nem posicoes.
+
+NA IGREJA, NA PRIMEIRA VEZ
+1. Abra o instalador la e escolha a pasta que era usada naquele PC. Nunca copie
+   o dados.json de outro PC: as cores e posicoes acertadas la se perderiam.
+2. As musicas novas vao por Exportar e Importar (veja abaixo).
+3. No MA2, abra a COPIA do show. Deixe Setup > Console > Global Settings >
+   Telnet em "Login Enabled".
+4. Abra o Tandan, clique em "Conectar ao MA2" e entre com seu usuario e senha.
+5. Marque as duas caixas de seguranca, clique em "Conferir" e em "Gravar".
+6. SALVE o show no MA2: Backup > Save Show.
+7. Para tocar: clique em "Ao vivo" e depois em "Tocar", junto com a musica.
+
+LEVAR MUSICAS DE UM PC PARA OUTRO
+Clique no nome da musica, no alto, e em "Exportar". Escolha as musicas e salve no
+pen drive. No outro PC: "Importar" e escolha o arquivo (ou arraste para a janela).
+Se a musica ja existir, ele pergunta se substitui. Ao substituir, os numeros do
+MA2 daquele PC continuam. Musica que chega de fora aparece como "Falta gravar":
+cada PC sabe so o que ele mesmo gravou.
+
+BOLINHA AO LADO DA MUSICA
+Verde: gravada. Amarela: mudou depois de gravar. Vazia: falta gravar.
+Ela mostra o que o Tandan gravou, nao o que esta na mesa agora.
+
+SENHA
+"Lembrar neste PC" guarda usuario e senha protegidos pelo Windows, e o Tandan
+conecta sozinho ao abrir. O ao vivo sempre comeca desligado. Quem usa o mesmo
+usuario do Windows tambem entra. Para apagar: Gravar no MA2 > Outras opcoes >
+Esquecer a senha.
+
+VERSAO NOVA
+Com internet, o Tandan avisa quando ha versao nova. So troca se voce clicar em
+"Atualizar". Nunca atualize em dia de culto. Se algo piorar: Copias > Voltar para
+a versao anterior. Sem internet, tudo continua funcionando.
+
+REPETIR UMA PARTE
+"Repetir esta parte" (ou tecla R) segura a luz ali. Clique de novo e ele
+termina a volta atual e segue. "Proxima" troca na hora.
+Se o Tandan cair, a luz fica parada: continue com o Go no proprio MA2.
+Quem preferir um Go so, sem repetir: ao gravar, escolha "MA2 sozinho".
+
+MEXER COM A MUSICA TOCANDO
+So o botao Pausar para a musica. Quando voce mexe numa luz, a edicao fica
+presa naquela parte; clique em "Voltar para a musica" para acompanhar de novo.
+
+BATIDAS (TUM TUM TUM, TANDAN)
+Em "As luzes", aba "Batidas": escolha o que acende e clique no quadrado onde a
+banda bate. Quem conta as batidas e o MA2, entao elas nao dependem da tela.
+
+ONDE FICA CADA COISA
+Programa e musicas: pasta Tandan do seu usuario (as musicas em Tandan\dados).
+Copias: Documentos\Tandan. Videos: Videos\Tandan.
+Treinar sem MA2: menu Iniciar > Tandan - treinar no simulador (usuario treino,
+senha treino).
+Desinstalar: apague os atalhos e a pasta Tandan. Exporte as musicas antes.
+
+FALTA VER NA LUZ DE VERDADE
+- Direcao e movimento dos beams; cores do beam (acertar em "Meu palco").
+- Lado da onda e ordem dos aparelhos: se sair ao contrario, mude a "Ordem"
+  em Meu palco > Grupos do MA2.
+- Ao vivo: ver se cada parte entra na hora (comandos Load e Go do MA2) e se
+  segura ao repetir. Testar antes, nunca pela primeira vez no culto.
+- Acender so alguns aparelhos (usa os comandos Next e All do MA2).
+- Batidas: cues extras (exemplo: 9.01, 9.02), que o MA2 dispara por tempo.
+- O toque do brute: 5% por 1,5 s, apagado por uma cue extra (exemplo: 33.5).
+
+PARA QUEM FOR AJUDAR (PESSOA OU AGENTE)
+- Trabalhar so na copia do show, nunca no show real.
+- Antes de gravar: backup, conferir numeros, nunca durante culto ou ensaio.
+- Nao apagar nada, nao mexer no patch nem nos grupos.
+- A senha do MA2 so o dono digita.
+- ponte.ps1 em ASCII; index.html em UTF-8 sem BOM.
+- Para montar uma versao: fonte\montar.ps1.
