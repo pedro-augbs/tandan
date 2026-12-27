@@ -1,9 +1,9 @@
 {
-    "versao":  "1.0.0",
+    "versao":  "1.0.1",
     "origem":  "https://raw.githubusercontent.com/pedro-augbs/tandan/main/app/",
-    "notas":  "",
+    "notas":  "Cores certas mesmo com o Dark Reader ligado.",
     "somas":  {
-                  "index.html":  "8BD8D783CAAB436607CCC677397AEA41DE1652CAEDC7E7BB4350289DB247FEEA",
+                  "index.html":  "2361FCFD4A5C9E334D99B7E33AB097FDCC9127F4C440BA927591009916E7F93B",
                   "ponte.ps1":  "6F2590AA1E79752DF0375FA9AC5D43CC58177A883981358987949702D60BEB66",
                   "simulador.ps1":  "E8BC9725FC087B6CE9B816BA8421260E7CD96A979A835E5EDAB5B12913153FC6"
               }
