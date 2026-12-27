@@ -53,23 +53,11 @@ dialog h4{font-size:18px;margin:0 0 8px}.et{border-top:1px solid var(--l);paddin
 /* melhorias 2026-12-27 */
 .marca{width:22px;height:22px;margin-right:8px;vertical-align:-4px}
 @media(min-width:681px){html{scroll-padding-top:210px}#palco{--alt:clamp(240px,42vh,480px);height:var(--alt);position:sticky;top:0;z-index:3}#palco.preso{height:200px;margin-bottom:calc(var(--alt) - 200px);box-shadow:0 8px 20px #000a}#palco.preso #legenda b{font-size:26px}#palco.preso #falta strong{font-size:26px}}
-#geral button{padding:4px 3px 9px 5px;text-overflow:clip}
-.usa{margin-bottom:10px}.bo+.sub,.sub{font-size:13px;color:var(--m);margin:0 0 5px}
 .cu small{display:block;font-size:14px;color:var(--m)}.cu small.ok{color:var(--ok)}.cu small.am2{color:#f3c969}
 /* visual Tandan */
 :root{--luz:#f3c969;--fio:#383233}
 header{background:#0e0b0c}header button,header .go{background:none;color:var(--m);font-weight:400}header button:hover{background:var(--p2);color:var(--t)}header .go{color:var(--t);box-shadow:inset 0 0 0 1px var(--l)}header select{background:var(--p);border-color:var(--fio);font-weight:700}
 #simu{background:none;color:var(--luz);box-shadow:inset 0 0 0 1px #f3c96980}
-#palco{background:#0e0b0c}
-#ctl button{background:#2b2627e6}#ctl button:hover{background:var(--l)}#ctl .go,dialog .go{background:var(--luz);color:#1b1819}#ctl .go:hover,dialog .go:hover{background:#ffdc86}#ctl .rp[aria-pressed=true]{background:var(--ok)}
-#linha,#geral,#mapa{background:#141112}#tempo{accent-color:var(--luz)}
-#geral button{background:#1f1b1c;color:var(--m)}#geral button.on{background:var(--l);color:var(--t)}
-.gp{background:none;box-shadow:inset 0 0 0 1px var(--fio)}.gt b{font-weight:600}.bl{background:#211d1e}.bl:hover{background:var(--p2)}
-.bl[aria-pressed=true]{background:var(--p2);color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}.bl[aria-pressed=true] small{color:var(--t)}.bl[aria-pressed=true] i{background:none;padding:0}
-#faixa_>div{background:#1f1b1c;border-top:1px solid var(--fio)}#faixa_ .al{background:#f3c969}#faixa_ .cai{background:#e5484d}
-#ed{gap:16px;padding-top:16px}#ed>section{background:#211d1e;border:1px solid var(--fio);border-radius:12px;padding:18px;min-width:0}
-.seg{background:var(--bg)}.seg>button[aria-pressed=true],.cl button[aria-pressed=true],.pos button[aria-pressed=true],.mini button[aria-pressed=true]{background:var(--l);color:var(--t);box-shadow:inset 0 0 0 1px var(--m)}
-@media(min-width:681px){#palco{--alt:clamp(260px,48vh,560px)}}
 header #bv,#vp .bv{background:#e5484d26;color:#fff;font-weight:700;font-size:18px;padding:8px 18px;box-shadow:inset 0 0 0 2px #e5484d}header #bv:hover,#vp .bv:hover{background:#e5484d59}header #bv::before,#vp .bv::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#e5484d;margin-right:9px}header #bv[aria-pressed=true],#vp .bv[aria-pressed=true]{background:#d93a40}header #bv[aria-pressed=true]::before,#vp .bv[aria-pressed=true]::before{background:#fff}header:has(#bv[aria-pressed=true]){box-shadow:inset 0 -3px #e5484d}
 #vp{display:none}#palco.preso #vp{display:block;position:absolute;top:12px;right:max(20px,2.5vw)}#vp .bv:not([aria-pressed=true]){background:#3a1c1ff2}#palco.preso:has(.bv[aria-pressed=true])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#e5484d}
 /* etiquetas de gravada */
@@ -388,10 +376,6 @@ const seg=(p,o,at)=>`<div class="seg">${Object.entries(o).map(([k,t])=>bt(p,k,at
 const inp=(p,v,l,x='type="number"')=>`<label>${l}<input id="${p}" data-p="${p}" value="${h(v??'')}" ${x}></label>`;
 const nu=(p,v,a,b,l,st=1)=>inp(p,v,l,`type="number" min="${a}" max="${b}" step="${st}"`);
 const faixa=(p,v,a,b,st,un,l)=>`<div class="sl"><input type="range" id="${p}" data-p="${p}" data-u="${un}" min="${a}" max="${b}" step="${st}" value="${v}" aria-label="${l}"><output>${String(v).replace('.',',')}${un}</output></div>`;
-/* Nome que cabe no mapa: inteiro, abreviado ou so o comeco com o numero. */
-let regua;const cabe=(x,w)=>{regua??=document.createElement('canvas').getContext('2d');regua.font=`13px ${getComputedStyle(document.body).fontFamily}`;return regua.measureText(x).width<=w};
-const curto=(x,w)=>{const p=x.split(' ')[0],num=x.match(/\d+/)?.[0]||'';return[x,x.replace('Refrão','Refr.'),p+(num&&' '+num),p.slice(0,4)+(num&&' '+num),p.slice(0,2)+num,...(num?[]:[p.slice(0,3)])].find(y=>cabe(y,w))||''};
-const encurta=()=>{const g=I('geral');if(g._f===g._x&&g._w===g.clientWidth)return;g._f=g._x;g._w=g.clientWidth;[...g.children].forEach(b=>b.textContent=curto(b.dataset.n,b.clientWidth-8))};
 /* O que ja foi gravado no MA2 a partir daqui. */
 const deFora=g=>!!g&&g.pc!==S.pc;
 const situacao=m=>{const g=m.gravada;return!g||!!g.simu!==simu||deFora(g)?['fa','Falta gravar']:g.h===null?['am2','A gravação parou no meio']:g.h!==marcaDe(m)?['am2','Mudou depois de gravar']:['ok',simu?'Gravada no simulador':'Gravada no MA2']};
@@ -400,7 +384,7 @@ const etq={};let tEtq;const etiqueta=()=>{clearTimeout(tEtq);tEtq=setTimeout(()=
 const lados=()=>S.musicas.forEach(m=>{const a=m.gravada,b=m.outra;if(a?!!a.simu!==simu:b&&!!b.simu===simu){delete m.gravada;delete m.outra;if(b)m.gravada=b;if(a)m.outra=a}});
 const deOutroPC=m=>{for(const g of[m.gravada,m.outra])if(g&&!g.pc)g.pc='outro'};
 const usadasDe=m=>[...new Set(m.partes.flatMap(q=>[q.cor,q.cb,q.cc??q.cor]))].filter(i=>S.cores[i]&&!S.cores[i].x).sort((a,b)=>a-b);
-const bolas=(p,at)=>`<p class="sub">Já usadas nesta música</p><div class="bo usa">${usadasDe(M()).map(i=>bt(p,i,at,'',`class="cor" style="--c:${cd(i)}" title="${h(ac(S.cores[i].nome))}" aria-label="${h(ac(S.cores[i].nome))}"`)).join('')}</div><p class="sub">Todas</p><div class="bo">${S.cores.map((k,i)=>k.x?'':bt(p,i,at,'',`class="cor" style="--c:${cd(i)}" title="${h(ac(k.nome))}" aria-label="${h(ac(k.nome))}"`)).join('')}<button class="cor maisc" id="mc${p}" data-nova="${p}" title="Cor personalizada" aria-label="Cor personalizada">+</button></div>`;
+const bolas=(p,at)=>`<div class="bo">${S.cores.map((k,i)=>k.x?'':bt(p,i,at,'',`class="cor" style="--c:${cd(i)}" title="${h(ac(k.nome))}" aria-label="${h(ac(k.nome))}"`)).join('')}<button class="cor maisc" id="mc${p}" data-nova="${p}" title="Cor personalizada" aria-label="Cor personalizada">+</button></div>`;
 const barras=p=>`<u style="height:${p.par}%;background:${cd(p.cor)}"></u><u style="height:${p.beam}%;background:${cd(p.cb)}"></u><u style="height:${p.fr}%;background:${css(QUENTE)}"></u>`;
 const desenhoPos=q=>`<svg viewBox="0 0 56 32" aria-hidden="true">${[[18,q.p1],[38,q.p2]].map(([x,a])=>`<path d="M${x} 3L${n(x+Math.sin(a*.0175*1.1)*22)} ${n(3+Math.cos(a*.0175*1.1)*22)}"/>`).join('')}</svg>`;
 const hora=t=>relogio(Math.floor(t));
@@ -432,7 +416,7 @@ function centra(){const x=I('mapa'),b=x.querySelector(`[data-cue="${cue}"]`);if(
 const troca_=(id,x,leve)=>{const e=I(id);if(leve&&e._h===x)return;e._h=x;e.innerHTML=x};
 function palco_(leve){const m=M(),k=iv(),p=V(),d=dura(m,k);
  const Bs=blocos(m),todo_=escopo;const nb_=Bs.findIndex(b=>k>=b.a&&k<=b.z),B_=Bs[nb_];I('legenda').innerHTML=`<b>${h(B_.nome)}</b>Parte ${nb_+1} de ${Bs.length}, ${n(m.bpm).replace('.',',')} BPM<span id="letra"></span><span id="falta"></span>`;mostraLetra(agoraT());
- const gx=!comTempo()?'':Bs.map(b=>{const L=m.partes.slice(b.a,b.z+1),a=iniParte(b.a),f=Math.max(.5,fimParte(b.z)-a),pt=L.map(q=>[cd(q.cor),Math.max(0,Math.min(100,(temT(q)?q.t-a:0)/f*100))]);return`<button data-bloco="${b.a}" data-n="${h(b.nome)}" tabindex="-1" style="flex-grow:${n(f)};--g:linear-gradient(90deg,${pt.map(([c,x],i)=>`${c} ${n(x)}% ${n(pt[i+1]?.[1]??100)}%`).join()})" title="${h(b.nome)}, ${hora(a)}">${h(b.nome)}</button>`}).join('');escreve('geral',gx);encurta();[...I('geral').children].forEach((e,i)=>e.classList.toggle('on',i===nb_));
+ const gx=!comTempo()?'':Bs.map(b=>{const L=m.partes.slice(b.a,b.z+1),a=iniParte(b.a),f=Math.max(.5,fimParte(b.z)-a),pt=L.map(q=>[cd(q.cor),Math.max(0,Math.min(100,(temT(q)?q.t-a:0)/f*100))]);return`<button data-bloco="${b.a}" data-n="${h(b.nome)}" tabindex="-1" style="flex-grow:${n(f)};--g:linear-gradient(90deg,${pt.map(([c,x],i)=>`${c} ${n(x)}% ${n(pt[i+1]?.[1]??100)}%`).join()})" title="${h(b.nome)}, ${hora(a)}">${h(b.nome)}</button>`}).join('');escreve('geral',gx);[...I('geral').children].forEach((e,i)=>e.classList.toggle('on',i===nb_));
  if(leve&&I('mapa').querySelectorAll('[data-cue]').length===m.partes.length){const T_=I('mapa').querySelectorAll('[data-cue]');I('mapa').querySelectorAll('.gp').forEach((g,i)=>g.classList.toggle('on',tocando&&i===nb_));m.partes.forEach((q,i)=>{const b=T_[i],on=tocando&&i===viva,ap=String(i===cue);if(b.getAttribute('aria-pressed')!==ap)b.setAttribute('aria-pressed',ap);if(b.hasAttribute('data-vivo')!==on){b.toggleAttribute('data-vivo',on);if(on)b.setAttribute('aria-current','true');else{b.removeAttribute('aria-current');b.style.removeProperty('--pct')}}})}
  else I('mapa').innerHTML=Bs.map((b,j)=>{const ta=m.partes[b.a].t,du=temT(m.partes[b.a])&&comTempo()?fimParte(b.z)-ta:0;return`<div class="gp ${tocando&&j===nb_?'on':todo_===b.a?'todo':''}"><button class="gt" data-bloco="${b.a}"><b>${h(b.nome)}</b><span>${temT(m.partes[b.a])?`${hora(ta)}, ${Math.round(du)} s`:'sem tempo'}</span></button>${(x=>x?`<div class="lt" title="${h(x)}">${h(x)}</div>`:'')((m.letra||[]).length?letraDe(b).map(l=>l.x).join(' / '):'')}<div class="gl">${m.partes.slice(b.a,b.z+1).map((q,w)=>{const i=b.a+w;return`<button class="bl" draggable="true" data-cue="${i}" aria-pressed="${i===cue}" aria-label="${h(b.nome)}, trecho ${w+1} de ${b.z-b.a+1}${q.br>0?', com brute':''}" ${tocando&&i===viva?'data-vivo aria-current="true"':''}><em></em>${q.br>0?'<s title="Toque do brute"></s>':''}<i>${barras(q)}</i><small>${temT(q)?relogio(q.t):w+1}</small></button>`}).join('')}</div></div>`}).join('');
  controles()}
@@ -753,6 +737,6 @@ mp.addEventListener('dragend',()=>{peg=null;mp.querySelector('.alvo')?.classList
 I('dlg').addEventListener('cancel',e=>{if(ocupado)e.preventDefault()});
 new ResizeObserver(()=>vt===null&&desenha(mist(performance.now())[0],performance.now())).observe(cv);
 /* Palco menor e preso no alto ao descer. A margem compensa a altura, entao nada pula. */
-const encolhe=()=>{const p=I('palco'),a=Math.min(560,Math.max(260,innerHeight*.48));p.classList.toggle('preso',innerWidth>680&&scrollY-I('topo').offsetHeight>=a-200)};addEventListener('scroll',encolhe,{passive:true});addEventListener('resize',()=>{encolhe();encurta()});
+const encolhe=()=>{const p=I('palco'),a=Math.min(480,Math.max(240,innerHeight*.42));p.classList.toggle('preso',innerWidth>680&&scrollY-I('topo').offsetHeight>=a-200)};addEventListener('scroll',encolhe,{passive:true});addEventListener('resize',encolhe);
 await estado();S.pc??=crypto.randomUUID();S.musicas.forEach(m=>{for(const g of[m.gravada,m.outra])if(g&&!g.pc)g.pc=S.pc});lados();pinta();etiqueta();acende(0);if(JSON.stringify(S)!==txt0)salvar();puxaSom();if(guardado&&!logado)entraG();setTimeout(olhaNova,1500);
 </script></body></html>
