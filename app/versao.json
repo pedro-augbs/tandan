@@ -1,9 +1,9 @@
 {
-    "versao":  "1.6.0",
+    "versao":  "1.6.1",
     "origem":  "https://raw.githubusercontent.com/pedro-augbs/tandan/main/app/",
-    "notas":  "Mesa livre, para mexer na luz sem criar música, e busca na lista.",
+    "notas":  "Corrige a lentidão que aumentava com a música tocando.",
     "somas":  {
-                  "index.html":  "E1F333F5613EFC99A3547B55A6B26E89D33F2B771D32C29B0ADBFA3395DECCED",
+                  "index.html":  "C1CDE9133BFE2EA14A2DAE1B4A81EBD40A58C80F83C3B1B8EDF4C5E08E022659",
                   "ponte.ps1":  "D44988B06E388C2E69FEA6E13099D01BE486612AE18A97416AE62EAFC5550B0C",
                   "simulador.ps1":  "E8BC9725FC087B6CE9B816BA8421260E7CD96A979A835E5EDAB5B12913153FC6"
               }
