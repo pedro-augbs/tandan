@@ -206,6 +206,25 @@ function Invoke-Plugin($lista) {
   } catch { Write-Host "Plugin: $($_.Exception.Message)"; return @{ ok = $false; refazer = $true; itens = @() } }
 }
 
+# Mesa livre: so programador, nada de gravar nem de executor. Vai tudo junto; se a conta nao fechar, um por vez.
+$script:mesaFalhas = 0
+function Invoke-Mesa($comandos) {
+  $lista = @($comandos)
+  if ($lista.Count -eq 0 -or $lista.Count -gt 400) { return @{ ok = $false; msg = 'Lista de comandos vazia ou grande demais.' } }
+  foreach ($c in $lista) { if (-not (Test-Lista $c $Programador)) { return @{ ok = $false; msg = "Comando bloqueado pela ponte: $c" } } }
+  if (-not $script:logado) { return @{ ok = $false; msg = 'Conecte ao MA2 primeiro.' } }
+  if ($script:mesaFalhas -lt 2) {
+    $r = Invoke-Rapido $lista
+    if (-not $r.refazer) { return $r }
+    $script:mesaFalhas++
+  }
+  foreach ($c in $lista) {
+    try { $r = Send-MA $c 1500 $true } catch { Close-MA; return @{ ok = $false; msg = 'A conexao com o MA2 caiu.' } }
+    if (Test-Erro $r) { return @{ ok = $false; msg = "O MA2 recusou: $c" } }
+  }
+  return @{ ok = $true; msg = 'Pronto.' }
+}
+
 function Invoke-Lote($comandos, $gravar, $bloco) {
   $lista = @($comandos)
   if ($lista.Count -eq 0 -or $lista.Count -gt $(if ($bloco) { 3000 } else { 300 })) { return @{ ok = $false; msg = 'Lista de comandos vazia ou grande demais.'; itens = @() } }
@@ -455,6 +474,7 @@ try {
         Send-Json $ctx 200 $r
       }
       elseif ($cam -eq '/sair') { Close-MA; Send-Json $ctx 200 @{ ok = $true; msg = 'Desconectado.' } }
+      elseif ($cam -eq '/enviar' -and $d.mesa -eq $true) { Send-Json $ctx 200 (Invoke-Mesa $d.comandos) }
       elseif ($cam -eq '/enviar') { Send-Json $ctx 200 (Invoke-Lote $d.comandos ($d.gravar -eq $true) ($d.bloco -eq $true)) }
       else { Send-Json $ctx 404 @{ ok = $false; msg = 'Nao existe.' } }
     } catch {

@@ -63,6 +63,11 @@ FORMATO DOS MOVINGS
 Aba "Movimento", "Formato do facho". Os valores da roda se acertam uma vez em cada
 PC, em "Meu palco", "Formatos dos movings".
 
+MESA LIVRE (MEXER NA LUZ SEM MUSICA)
+Botao "Mesa livre", no alto. Com o "Ao vivo" dela ligado, o que voce mexer ja vai
+para a luz. Nada e gravado no show. "Soltar a luz" devolve o que o MA2 tinha antes.
+Ligar ou soltar a mesa limpa o programador do MA2.
+
 BATIDAS (TUM TUM TUM, TANDAN)
 Na aba "Batidas": escolha o que acende e clique no quadrado onde a
 banda bate. Quem conta as batidas e o MA2, entao elas nao dependem da tela.
@@ -81,6 +86,7 @@ FALTA VER NA LUZ DE VERDADE
 - Ao vivo: ver se cada parte entra na hora (comandos Load e Go do MA2) e se
   segura ao repetir. Testar antes, nunca pela primeira vez no culto.
 - Acender so alguns aparelhos (usa os comandos Next e All do MA2).
+- Mesa livre: se a luz acompanha rapido e se "Soltar a luz" devolve o palco.
 - Batidas: cues extras (exemplo: 9.01, 9.02), que o MA2 dispara por tempo.
 - O toque do brute: aceso por pouco tempo, apagado por uma cue extra (exemplo: 33.5).
 

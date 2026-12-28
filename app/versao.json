@@ -1,10 +1,10 @@
 {
-    "versao":  "1.5.0",
+    "versao":  "1.6.0",
     "origem":  "https://raw.githubusercontent.com/pedro-augbs/tandan/main/app/",
-    "notas":  "Tela nova, modo culto, tocar a luz, parte fora da musica, formato dos movings, exportar e importar no menu Mais.",
+    "notas":  "Mesa livre, para mexer na luz sem criar música, e busca na lista.",
     "somas":  {
-                  "index.html":  "AD6B496CE78920DBF94761B61F3CDE51D53594EC2C530A6F6A19420C4C65B09B",
-                  "ponte.ps1":  "3D1D26AFCE21CE7D71D5F51ADFC6C73DBD1202A91A71DDE2BF02B0B7AE788112",
+                  "index.html":  "E1F333F5613EFC99A3547B55A6B26E89D33F2B771D32C29B0ADBFA3395DECCED",
+                  "ponte.ps1":  "D44988B06E388C2E69FEA6E13099D01BE486612AE18A97416AE62EAFC5550B0C",
                   "simulador.ps1":  "E8BC9725FC087B6CE9B816BA8421260E7CD96A979A835E5EDAB5B12913153FC6"
               }
 }
