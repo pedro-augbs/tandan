@@ -323,6 +323,13 @@ function Update-Programa {
   try { Copy-Programa $nova $pasta } catch { try { Copy-Programa $ant $pasta } catch {}; return @{ ok = $false; msg = 'Nao consegui trocar a versao. Fiquei com a de antes.' } }
   return @{ ok = $true; msg = 'Pronto.' }
 }
+# O programa foi trocado no disco: so reabre a ponte se os arquivos estao inteiros.
+function Test-Programa {
+  $v = Read-VersaoApp $pasta
+  if (-not $v -or -not $v.somas) { return @{ ok = $false; msg = 'A versao nova veio incompleta. Nada mudou.' } }
+  foreach ($a in $Trocaveis) { if ((Get-Soma ([IO.File]::ReadAllBytes((Join-Path $pasta $a)))) -ne "$($v.somas.$a)") { return @{ ok = $false; msg = 'A versao nova veio incompleta. Nada mudou.' } } }
+  return @{ ok = $true; msg = 'Pronto.' }
+}
 function Restore-Programa {
   $ant = Join-Path $pasta 'anterior'; $tmp = Join-Path $pasta 'nova'
   if (-not (Read-VersaoApp $ant)) { return @{ ok = $false; msg = 'Nao tem versao anterior guardada.' } }
@@ -343,7 +350,7 @@ if (-not $SemNavegador) { Start-Process $base }
 
 try {
   while ($srv.IsListening) {
-    $ctx = $srv.GetContext()
+    $ctx = $srv.GetContext(); $dsc = $null
     try {
       $q = $ctx.Request
       $cam = $q.Url.AbsolutePath
@@ -354,7 +361,8 @@ try {
         Send-Resposta $ctx 200 'text/html; charset=utf-8' ([IO.File]::ReadAllBytes((Join-Path $pasta 'index.html'))); continue
       }
       if ($q.HttpMethod -eq 'GET' -and $cam -eq '/estado') {
-        Send-Json $ctx 200 @{ ok = $true; logado = $script:logado; porta = $PortaMA; simulador = ($PortaMA -ne 30000); bloco = $true; plugin = [bool]$usaPlugin; versao = (Get-Versao); guardado = (Test-Path -LiteralPath $arqEntrada); versaoApp = "$($script:verLocal.versao)"; anterior = "$((Read-VersaoApp (Join-Path $pasta 'anterior')).versao)"; aplicativo = [bool]$Aplicativo }; continue
+        $dsc = Read-VersaoApp $pasta
+        Send-Json $ctx 200 @{ ok = $true; logado = $script:logado; porta = $PortaMA; simulador = ($PortaMA -ne 30000); bloco = $true; plugin = [bool]$usaPlugin; versao = (Get-Versao); guardado = (Test-Path -LiteralPath $arqEntrada); versaoApp = "$($script:verLocal.versao)"; anterior = "$((Read-VersaoApp (Join-Path $pasta 'anterior')).versao)"; aplicativo = [bool]$Aplicativo; noDisco = "$($dsc.versao)"; notasDisco = "$($dsc.notas)" }; continue
       }
       if ($q.HttpMethod -eq 'GET' -and $cam -eq '/dados') {
         $arq = Join-Path $PastaDados 'dados.json'
@@ -423,9 +431,9 @@ try {
         [void][IO.Directory]::CreateDirectory($p); Start-Process explorer.exe -ArgumentList "`"$p`""
         Send-Json $ctx 200 @{ ok = $true }; continue
       }
-      if ($cam -eq '/atualizar' -or $cam -eq '/voltar') {
+      if ($cam -eq '/atualizar' -or $cam -eq '/voltar' -or $cam -eq '/recarregar') {
         if (-not $Aplicativo) { Send-Json $ctx 200 @{ ok = $false; msg = 'Abra pelo aplicativo Tandan para trocar de versao.' }; continue }
-        if ($cam -eq '/voltar') { $r = Restore-Programa } else { $r = Update-Programa }
+        if ($cam -eq '/voltar') { $r = Restore-Programa } elseif ($cam -eq '/recarregar') { $r = Test-Programa } else { $r = Update-Programa }
         Send-Json $ctx 200 $r
         # 42 avisa o aplicativo para abrir a ponte de novo, ja na outra versao.
         if ($r.ok) { $fim = 42; break }

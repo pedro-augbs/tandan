@@ -19,8 +19,9 @@ NA IGREJA, NA PRIMEIRA VEZ
 7. Para tocar: clique em "Ao vivo" e depois em "Tocar", junto com a musica.
 
 LEVAR MUSICAS DE UM PC PARA OUTRO
-Clique no nome da musica, no alto, e em "Exportar". Escolha as musicas e salve no
-pen drive. No outro PC: "Importar" e escolha o arquivo (ou arraste para a janela).
+Clique em "Mais" e em "Exportar musicas". Escolha as musicas e salve no pen drive.
+No outro PC: "Mais", "Importar musicas" e escolha o arquivo (ou arraste para a
+janela). Os mesmos botoes ficam embaixo da lista de musicas.
 Se a musica ja existir, ele pergunta se substitui. Ao substituir, os numeros do
 MA2 daquele PC continuam. Musica que chega de fora aparece como "Falta gravar":
 cada PC sabe so o que ele mesmo gravou.
@@ -50,8 +51,20 @@ MEXER COM A MUSICA TOCANDO
 So o botao Pausar para a musica. Quando voce mexe numa luz, a edicao fica
 presa naquela parte; clique em "Voltar para a musica" para acompanhar de novo.
 
+PARTE QUE NAO CONTA NA MUSICA (STAND-BY)
+Na primeira parte, em "Esta parte conta na musica?", escolha "Fica fora". Ela fica
+acesa antes, e "Tocar" ja entra na parte seguinte.
+
+TELA DO CULTO E TOQUE NO PALCO
+O ao vivo abre uma tela com botoes grandes. Fora dele, clique numa luz do palco
+para mudar so ela, ou arraste o facho do moving para mudar a posicao.
+
+FORMATO DOS MOVINGS
+Aba "Movimento", "Formato do facho". Os valores da roda se acertam uma vez em cada
+PC, em "Meu palco", "Formatos dos movings".
+
 BATIDAS (TUM TUM TUM, TANDAN)
-Em "As luzes", aba "Batidas": escolha o que acende e clique no quadrado onde a
+Na aba "Batidas": escolha o que acende e clique no quadrado onde a
 banda bate. Quem conta as batidas e o MA2, entao elas nao dependem da tela.
 
 ONDE FICA CADA COISA
@@ -69,7 +82,7 @@ FALTA VER NA LUZ DE VERDADE
   segura ao repetir. Testar antes, nunca pela primeira vez no culto.
 - Acender so alguns aparelhos (usa os comandos Next e All do MA2).
 - Batidas: cues extras (exemplo: 9.01, 9.02), que o MA2 dispara por tempo.
-- O toque do brute: 5% por 1,5 s, apagado por uma cue extra (exemplo: 33.5).
+- O toque do brute: aceso por pouco tempo, apagado por uma cue extra (exemplo: 33.5).
 
 PARA QUEM FOR AJUDAR (PESSOA OU AGENTE)
 - Trabalhar so na copia do show, nunca no show real.
