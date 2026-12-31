@@ -35,7 +35,7 @@ $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $exe = Join-Path $Saida 'Tandan.exe'
 & $csc /nologo /codepage:65001 /target:winexe /optimize+ "/win32icon:$ico" "/out:$exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll (Join-Path $fonte 'Tandan.cs')
 if ($LASTEXITCODE) { throw 'Tandan.cs' }
-$res = @("/resource:$exe,Tandan.exe", "/resource:$ico,tandan.ico", "/resource:$(Join-Path $raiz 'LEIA-ME.txt'),LEIA-ME.txt")
+$res = @("/resource:$exe,Tandan.exe", "/resource:$ico,tandan.ico", "/resource:$(Join-Path $fonte 'LEIA-ME.txt'),LEIA-ME.txt")
 foreach ($n in 'index.html', 'ponte.ps1', 'simulador.ps1', 'versao.json') { $res += "/resource:$(Join-Path $app $n),$n" }
 & $csc /nologo /codepage:65001 /target:winexe /optimize+ "/win32icon:$ico" "/out:$(Join-Path $Saida 'Instalar Tandan.exe')" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.CSharp.dll /r:System.Core.dll $res (Join-Path $fonte 'Instalar.cs')
 if ($LASTEXITCODE) { throw 'Instalar.cs' }
