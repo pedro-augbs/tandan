@@ -1,6 +1,8 @@
 TANDAN
 
 INSTALAR
+Para baixar: https://github.com/pedro-augbs/tandan/releases/latest
+So precisa do instalador.
 Abra "Instalar Tandan.exe". Ele poe o atalho "Tandan" na area de trabalho.
 Se o Windows avisar que nao conhece o programa: Mais informacoes > Executar
 assim mesmo (o aviso aparece porque o Tandan nao tem assinatura paga).
@@ -21,7 +23,8 @@ NA IGREJA, NA PRIMEIRA VEZ
 LEVAR MUSICAS DE UM PC PARA OUTRO
 Clique em "Mais" e em "Exportar musicas". Escolha as musicas e salve no pen drive.
 No outro PC: "Mais", "Importar musicas" e escolha o arquivo (ou arraste para a
-janela). Os mesmos botoes ficam embaixo da lista de musicas.
+janela). Mais rapido: na lista de musicas, a setinha ao lado do nome exporta so
+aquela, e "Exportar as do culto" leva todas. A ordem do culto nao vai junto.
 Se a musica ja existir, ele pergunta se substitui. Ao substituir, os numeros do
 MA2 daquele PC continuam. Musica que chega de fora aparece como "Falta gravar":
 cada PC sabe so o que ele mesmo gravou.

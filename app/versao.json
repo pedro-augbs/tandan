@@ -1,9 +1,9 @@
 {
-    "versao":  "1.6.1",
+    "versao":  "1.7.0",
     "origem":  "https://raw.githubusercontent.com/pedro-augbs/tandan/main/app/",
-    "notas":  "Corrige a lentidão que aumentava com a música tocando.",
+    "notas":  "Exportar uma música ou o culto inteiro direto da lista.",
     "somas":  {
-                  "index.html":  "C1CDE9133BFE2EA14A2DAE1B4A81EBD40A58C80F83C3B1B8EDF4C5E08E022659",
+                  "index.html":  "955CA888FC0D9FFBBAEF6DE77735BAF90CCCD523DCA25EA69E8FFC5ED7A48642",
                   "ponte.ps1":  "D44988B06E388C2E69FEA6E13099D01BE486612AE18A97416AE62EAFC5550B0C",
                   "simulador.ps1":  "E8BC9725FC087B6CE9B816BA8421260E7CD96A979A835E5EDAB5B12913153FC6"
               }
